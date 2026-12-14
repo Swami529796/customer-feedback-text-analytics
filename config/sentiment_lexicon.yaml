@@ -1,0 +1,113 @@
+# A small, transparent sentiment word list. Scores run from -3 (very negative) to +3 (very positive).
+# Multi-word phrases are matched before single words. Add words from your own business here.
+
+words:
+  good: 2
+  great: 3
+  excellent: 3
+  superb: 3
+  amazing: 3
+  awesome: 3
+  nice: 2
+  best: 3
+  happy: 2
+  love: 3
+  loved: 3
+  perfect: 3
+  perfectly: 3
+  fast: 1
+  quick: 1
+  quickly: 1
+  smooth: 2
+  helpful: 2
+  genuine: 1
+  recommended: 2
+  fantastic: 3
+  wonderful: 3
+  brilliant: 3
+  lovely: 2
+  easy: 1
+  bad: -2
+  poor: -2
+  worst: -3
+  terrible: -3
+  useless: -3
+  rude: -3
+  disappointed: -2
+  disappointing: -2
+  unacceptable: -3
+  cheating: -3
+  fake: -2
+  broken: -3
+  damaged: -3
+  cracked: -2
+  dented: -2
+  scratches: -2
+  torn: -2
+  defective: -3
+  late: -2
+  delayed: -2
+  delay: -2
+  slow: -2
+  stuck: -2
+  failed: -2
+  declined: -2
+  error: -2
+  crashes: -2
+  crashed: -2
+  buggy: -2
+  froze: -2
+  hangs: -2
+  heats: -1
+  drains: -2
+  cheap: -1
+  pending: -1
+  rejected: -2
+  cancelled: -2
+  waiting: -1
+  deducted: -1
+  noise: -1
+  headache: -2
+  problem: -1
+  issue: -1
+  complain: -2
+  cheated: -3
+  angry: -2
+
+phrases:
+  value for money: 3
+  on time: 2
+  before time: 2
+  will buy again: 2
+  works as described: 2
+  not working: -3
+  not received: -2
+  not delivered: -2
+  not credited: -2
+  not applied: -2
+  not given: -2
+  not happy: -2
+  not installed: -2
+  no response: -2
+  no update: -2
+  no resolution: -2
+  nobody picks up: -2
+  nobody turned up: -2
+  still waiting: -2
+  stopped working: -3
+  did not come: -2
+  will not order again: -3
+  never came: -2
+  consumer forum: -2
+
+negators: [not, no, never, dont, didnt, isnt, wasnt, doesnt, without, hardly, nothing]
+negation_window: 3        # a negator flips words up to this many words after it
+negation_factor: -0.75    # "not good" is negative, but less strongly than "bad"
+
+intensifiers: {very: 1.5, really: 1.4, extremely: 1.8, too: 1.3, so: 1.3, totally: 1.5, super: 1.5, highly: 1.5}
+diminishers: {slightly: 0.5, somewhat: 0.6, bit: 0.6}
+
+# After "but", the second half of a sentence usually carries the opinion ("good phone but battery is bad").
+but_words: [but, however, though]
+after_but_weight: 1.5
+before_but_weight: 0.5

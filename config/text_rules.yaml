@@ -1,0 +1,66 @@
+# Cleaning rules. Add your own words here; no code change needed.
+
+# Regular expressions removed from every comment (already lower-cased) before anything else.
+boilerplate:
+  - 'sent from my [a-z]+( [a-z]+)?'
+  - '(thanks|thank you)?\s*(&|and)?\s*regards,?\s*[a-z]*'
+  - '^\s*(hi|hello|dear)\s*(team|sir/madam|sir|madam)?\s*[,!.]'
+  - '--+'
+
+# Common misspellings, fixed first (left: as written, right: correct).
+spelling:
+  delivry: delivery
+  dilivery: delivery
+  recieved: received
+  recived: received
+  refnd: refund
+  prodcut: product
+  costumer: customer
+  custmer: customer
+  paymnt: payment
+  instalation: installation
+  technicion: technician
+  damged: damaged
+  qualty: quality
+  batery: battery
+  pls: please
+  plz: please
+
+# Words and phrases that mean the same thing, mapped to one form so they count together.
+synonyms:
+  customer care: customer support
+  customer service: customer support
+  cust care: customer support
+  call centre: customer support
+  delivery boy: delivery agent
+  delivery guy: delivery agent
+  money back: refund
+  mobile phone: phone
+  cell phone: phone
+  cashback: cash back
+
+# Rare words close to a common word are treated as typos of it ("deliverd" -> "delivered").
+fuzzy_spelling:
+  enabled: true
+  min_length: 5             # only words at least this long
+  min_score: 88             # similarity 0-100 needed to accept a correction
+  common_word_count: 20     # a "common" word appears at least this often
+  rare_word_count: 2        # a word seen at most this often is a typo candidate
+
+# Extra stop words for theme discovery, on top of the standard English list:
+# Indian-English and Hinglish filler, greetings, and words that nearly every comment uses.
+stop_words: [yaar, bhai, ji, na, hai, hain, ka, ki, ke, kya, sir, madam, team, please, kindly, needful,
+             only, also, got, get, one, even, just, want, say, said, check, really, like, time, times,
+             days, day, week, ago, thanks, thank, hello, hi, dear, regards, order, ordered, item, bought,
+             purchase, purchased, ok, okay, lot, way,
+             # generic closing words of complaints: they say how upset the customer is, not what went wrong
+             expected, better, disappointed, unacceptable, worst, experience, asap, fix, look, totally,
+             need, urgently,
+             # personal context: who ordered it and when, not what the comment is about
+             mother, father, wife, husband, son, daughter, brother, sister, friend, friends, regular, years,
+             office, gifted, festive, morning, first, second, happening, monday, tuesday, wednesday,
+             thursday, friday, saturday, sunday,
+             # product names: already in the product column; in themes they group comments by what was
+             # bought instead of by what went wrong
+             phone, laptop, earphones, watch, smart, tv, mixer, grinder, charger, power, bank, refrigerator,
+             washing, machine, tablet, bluetooth, speaker, trimmer, monitor, ac, purifier, water, chimney, geyser]

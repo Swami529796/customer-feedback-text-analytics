@@ -1,0 +1,43 @@
+# Main settings for feedback_analytics.py. Every value can be changed here without touching the code.
+# Command-line options (for example --text-column) override the matching value in this file.
+
+columns:
+  id: comment_id            # optional; a running number is used if the column is missing
+  text: comment             # required: the free-text comment
+  date: date                # required: any common date format
+  rating: rating            # optional: 1-5 stars; leave blank if your file has none
+  segments: [channel, region, product]   # optional breakdown columns; missing ones are skipped
+  truth: true_theme         # optional: a known theme per comment, used only to check the result
+  noise: noise              # optional: planted-noise labels (sample data only), used only in the report
+
+files:
+  text_rules: config/text_rules.yaml
+  sentiment_lexicon: config/sentiment_lexicon.yaml
+  analyst_themes: config/analyst_themes.yaml
+
+topics:
+  k_min: 6                  # smallest number of themes to try
+  k_max: 12                 # largest number of themes to try
+  top_terms: 10             # terms per theme used for labels, stability and coherence
+  stability_runs: 3         # refits on random 80% samples used to judge each number of themes
+  min_df: 5                 # a term must appear in at least this many comments
+  max_df: 0.4               # ...and in at most this share of comments
+  examples: 3               # example comments shown per theme
+
+duplicates:
+  similarity: 0.90          # cosine similarity (0-1) above which two comments count as copies
+  min_words: 8              # shorter comments ("good product") are naturally repeated, so never merged
+  window_days: 31           # copies must fall within this many days of each other
+
+sentiment:
+  positive_above: 0.05      # score above this = Positive
+  negative_below: -0.05     # score below this = Negative
+
+trend:
+  window_months: 3          # compare the last N months with the N months before
+  p_value: 0.01             # strict, because many themes are tested at once
+  min_change_points: 2.0    # ignore changes smaller than this many percentage points
+
+drivers:
+  low_ratings: [1, 2]
+  high_ratings: [4, 5]

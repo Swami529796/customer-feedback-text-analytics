@@ -1,0 +1,14 @@
+# Analyst-defined themes. These stay the same month to month, unlike discovered themes,
+# so they are reported alongside them. A comment can belong to several of these themes.
+# Keywords are matched as whole words or phrases, after the same spelling and synonym
+# clean-up as the comments.
+
+Delivery delay: [late delivery, delivery is late, delivery is very late, delayed, not delivered, still waiting for my,
+                 expected date, postponed, stuck at the hub, out for delivery, days late]
+Damaged on arrival: [damaged, broken, cracked, scratches, dented, crushed, torn, poor packing, packaging was poor]
+Refund and returns: [refund, return pickup, return request, credited back]
+Payment failure: [payment failed, payment failure, debited, deducted, declined, upi payment, payment page]
+App problems: [app crashes, app crash, the app, login, otp, latest update, after the update]
+Customer support: [customer support, the agent, new agent, ticket, callback, on hold, support executive, picks up the call]
+Installation: [installation, installed, technician, demo]
+Pricing and offers: [coupon, cash back, bank offer, discount, price increased, prices are higher, exchange offer]
